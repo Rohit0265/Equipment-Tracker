@@ -1,3 +1,4 @@
+import {installAuth, User} from './auth.js';
 import express from 'express';
 import mongoose from 'mongoose';
 import {createServer} from 'node:http';
@@ -15,7 +16,8 @@ const Item = mongoose.model('Item', new mongoose.Schema({
 }));
 app.use(express.json({limit:'8kb'}));
 app.param('id', (req,res,next,id) => mongoose.isObjectIdOrHexString(id) ? next() : res.status(400).json({error:'Invalid item ID.'}));
-const route = fn => (req,res,next) => Promise.resolve(fn(req,res)).catch(next);
+const route = fn => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(next);
+installAuth(app, io, route);
 function fields(body){
   for(const key of ['name','type','status']){
     if(typeof body?.[key] !== 'string') throw Object.assign(new Error('Enter a name, type and status.'),{status:400});
@@ -45,4 +47,5 @@ app.use((err,req,res,next)=>{
   res.status(status).json({error:status<500 ? err.message : 'Unable to access inventory.'});
 });
 await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/equipment');
+await User.init();
 server.listen(process.env.PORT || 3001,()=>console.log('Equipment API ready'));

@@ -1,5 +1,5 @@
 # Kitroom
-A small shared equipment inventory built with MongoDB, Express, React and Node.js. Each item has a name, type and status. Open two tabs to see saved changes appear in both. Anyone with access can edit the inventory.
+A small shared equipment inventory built with MongoDB, Express, React and Node.js. Each item has a name, type and status. Open two tabs to see saved changes appear in both. Create an account with an email and password or sign in to an existing account. All signed-in users share the inventory. Sessions last seven days unless you sign out earlier. Set COOKIE_SECURE=true when serving over HTTPS.
 
 ## Run with Docker
 Run `docker compose up --build` in this directory and open http://localhost:3001. Compose keeps MongoDB data in a named volume.

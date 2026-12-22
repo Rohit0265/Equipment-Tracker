@@ -6,7 +6,7 @@ import "./style.css";
 
 const statuses = ["Available", "In use", "Maintenance"];
 const empty = { name: "", type: "", status: "Available" };
-function App({ signout, check }) {
+function App({ signout, check, email }) {
   const [items, setItems] = useState([]);
   const [loaded, setLoaded] = useState(false),
     [error, setError] = useState("");
@@ -128,7 +128,7 @@ function App({ signout, check }) {
             <table>
               <thead>
                 <tr>
-                  {["Name", "Type", "Status", "Actions"].map((h) => (
+                  {["Name", "Type", "Status", "Uploaded by", "Actions"].map((h) => (
                     <th key={h}>{h}</th>
                   ))}
                 </tr>
@@ -147,9 +147,12 @@ function App({ signout, check }) {
                         {item.status}
                       </span>
                     </td>
+                    <td>{item.ownerEmail || "Unknown uploader"}</td>
                     <td>
                       <button onClick={() => open(item)}>Edit</button>{" "}
-                      <button onClick={() => open(item, true)}>Delete</button>
+                      {item.ownerEmail === email && (
+                        <button onClick={() => open(item, true)}>Delete</button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -232,7 +235,7 @@ function App({ signout, check }) {
 createRoot(document.getElementById("root")).render(
   <Auth>
     {(signout, check, email) => (
-      <App key={email} signout={signout} check={check} />
+      <App key={email} email={email} signout={signout} check={check} />
     )}
   </Auth>,
 );

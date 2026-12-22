@@ -12,6 +12,7 @@ const statuses = ["Available", "In use", "Maintenance"];
 const Item = mongoose.model(
   "Item",
   new mongoose.Schema({
+    ownerEmail: { type: String, required: true, immutable: true },
     name: { type: String, required: true, trim: true, maxlength: 100 },
     type: { type: String, required: true, trim: true, maxlength: 80 },
     status: { type: String, required: true, enum: statuses },
@@ -44,7 +45,10 @@ app.get(
 app.post(
   "/api/items",
   route(async (req, res) => {
-    const item = await Item.create(fields(req.body));
+    const item = await Item.create({
+      ...fields(req.body),
+      ownerEmail: req.session.email,
+    });
     io.emit("items:changed");
     res.status(201).json(item);
   }),
@@ -64,8 +68,16 @@ app.put(
 app.delete(
   "/api/items/:id",
   route(async (req, res) => {
-    if (!(await Item.findByIdAndDelete(req.params.id)))
-      return res.status(404).json({ error: "Item no longer exists." });
+    const result = await Item.deleteOne({
+      _id: req.params.id,
+      ownerEmail: req.session.email,
+    });
+    if (!result.deletedCount) {
+      if (!(await Item.exists({ _id: req.params.id }))) {
+        return res.status(404).json({ error: "Item no longer exists." });
+      }
+      return res.status(403).json({ error: "Only the uploader can delete this item." });
+    }
     io.emit("items:changed");
     res.sendStatus(204);
   }),

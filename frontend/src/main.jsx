@@ -7,8 +7,7 @@ import "./style.css";
 const statuses = ["Available", "In use", "Maintenance"];
 const empty = { name: "", type: "", status: "Available" };
 function App({ signout, check }) {
-  const [items, setItems] = useState([]),
-    [live, setLive] = useState(false);
+  const [items, setItems] = useState([]);
   const [loaded, setLoaded] = useState(false),
     [error, setError] = useState("");
   const [form, setForm] = useState(empty),
@@ -43,12 +42,8 @@ function App({ signout, check }) {
     }
     refresh.current = load;
     const socket = io({ transports: ["websocket"] });
-    socket.on("connect", () => {
-      setLive(true);
-      load();
-    });
+    socket.on("connect", load);
     socket.on("disconnect", (reason) => {
-      setLive(false);
       if (reason === "io server disconnect") check();
     });
     socket.on("connect_error", (err) => {
@@ -94,18 +89,7 @@ function App({ signout, check }) {
   }
   return (
     <>
-      <header>
-        <div className="brand">
-          <span className="logo">▤</span> Kitroom
-        </div>
-        <div className="account">
-          <span className="connection">
-            <i className={live ? "on" : ""} />
-            {live ? "Live sync" : "Connecting"}
-          </span>
-          {signout}
-        </div>
-      </header>
+      <header>{signout}</header>
       <main>
         <div className="intro">
           <div>

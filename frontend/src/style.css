@@ -13,31 +13,20 @@ header {
   border-bottom: 1px solid #d9dfd6;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 16px max(5%, calc((100% - 1110px) / 2));
 }
-.brand,
-.connection,
 .stats article span {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.brand {
-  font-size: 22px;
-  font-weight: 750;
-  letter-spacing: -1px;
-}
-.logo,
 .box {
   background: #e5f2c9;
   color: #354e25;
   border-radius: 9px;
   padding: 1px 9px;
   font-size: 26px;
-}
-.connection {
-  font-size: 13px;
 }
 i {
   width: 8px;
@@ -46,7 +35,6 @@ i {
   display: inline-block;
   border-radius: 50%;
 }
-.on,
 .d1 {
   background: #55975a;
 }
@@ -250,11 +238,6 @@ footer {
   .scroll table {
     min-width: 550px;
   }
-}
-.account {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 }
 .auth {
   max-width: 460px;

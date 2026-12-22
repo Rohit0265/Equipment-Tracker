@@ -64,11 +64,6 @@ export default function Auth({ children }) {
     );
   return (
     <>
-      <header>
-        <div className="brand">
-          <span className="logo">▤</span> Kitroom
-        </div>
-      </header>
       <main className="auth">
         <form key={signup} onSubmit={submit}>
           <h1>{signup ? "Create an account" : "Sign in"}</h1>
